@@ -34,6 +34,16 @@
     <button id="deleteProfileBtn" class="deleteBtn">Delete Profile</button>
 </div>
 
+<br>
+
+<label><b>AI Fallback (Gemini)</b></label>
+<p class="modalError" style="color:inherit;">Used only as a last step, for recognized fields that couldn't be filled directly.</p>
+<div class="profileRow">
+    <input type="password" id="geminiKeyInput" placeholder="AIza..." style="flex:1;">
+    <button id="saveKeyBtn">Save Key</button>
+</div>
+<p id="keyStatus" class="modalError"></p>
+
 <!-- New Profile Modal -->
 <div id="newProfileModal" class="modalBackdrop">
     <div class="modalBox">

@@ -302,6 +302,29 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     });
 
+    // ----------------------------
+    // AI fallback: Gemini API key
+    // ----------------------------
+
+    const geminiKeyInput = document.getElementById("geminiKeyInput");
+    const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const keyStatus = document.getElementById("keyStatus");
+
+    const { geminiApiKey } = await chrome.storage.local.get(["geminiApiKey"]);
+    if (geminiApiKey) {
+        geminiKeyInput.value = geminiApiKey;
+    }
+
+    saveKeyBtn.addEventListener("click", async () => {
+
+        const key = geminiKeyInput.value.trim();
+
+        await chrome.storage.local.set({ geminiApiKey: key });
+
+        keyStatus.textContent = key ? "Key saved." : "Key cleared. AI fallback is now off.";
+
+    });
+
     document.getElementById("fillBtn").addEventListener("click", async () => {
 
         const [tab] = await chrome.tabs.query({
